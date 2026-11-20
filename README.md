@@ -291,7 +291,6 @@ If an image is ungradable, uncertain, or produces an unexpected result, it shoul
 
 This repository is an adapted and extended implementation based on the open-source project:
 
-**Original project:** [Diabetic-Retinopathy-Detection](https://github.com/adarshcod30/Diabetic-Retinopathy-Detection) by **Adarsh Dwivedi**.
 
 The upstream repository provided the starting codebase and project modules. This RetinaAI repository maintains that provenance and documents the work carried out in this implementation, including the local training/evaluation workflow and the Streamlit application.
 
@@ -303,11 +302,7 @@ When presenting or evaluating this project, distinguish between:
 
 Dataset creators and maintainers retain their respective rights and dataset terms. See `DATASET_CARD.md`, `MODEL_CARD.md`, and the relevant dataset sources for further details.
 
-## Acknowledgements
 
-- **Adarsh Dwivedi** for the upstream Diabetic-Retinopathy-Detection repository that served as the starting point.
-- The APTOS 2019 dataset contributors and organisers.
-- The researchers and maintainers of the retinal imaging datasets and open-source libraries used by this project.
 
 ## License
 
