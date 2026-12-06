@@ -1,12 +1,10 @@
-import tempfile
-
-from pathlib import Path
 import sys
+import tempfile
+from pathlib import Path
 
-import streamlit as st
 import numpy as np
+import streamlit as st
 from PIL import Image
-
 
 # --------------------------------------------------
 # 1. PROJECT CONFIGURATION
@@ -29,9 +27,10 @@ st.set_page_config(
 # 2. LOAD THE EXISTING INFERENCE PIPELINE
 # --------------------------------------------------
 
-from drdetect.serve.pipeline import load_grader, run_pipeline
-from drdetect.grading.module import CLASS_NAMES
-from drdetect.serve.report import build_report_pdf
+from drdetect.grading.module import CLASS_NAMES  # noqa: E402 -- requires sys.path bootstrap
+from drdetect.serve.pipeline import load_grader, run_pipeline  # noqa: E402 -- requires sys.path bootstrap
+from drdetect.serve.report import build_report_pdf  # noqa: E402 -- requires sys.path bootstrap
+
 
 @st.cache_resource
 def get_model():
@@ -106,7 +105,6 @@ uploaded_file = st.file_uploader(
 )
 
 if uploaded_file is not None:
-
     image = Image.open(uploaded_file).convert("RGB")
     image_array = np.array(image)
 
@@ -116,16 +114,11 @@ if uploaded_file is not None:
         st.markdown("#### Uploaded Image")
         st.image(image, use_container_width=True)
 
-        st.caption(
-            f"Image dimensions: {image.width} × {image.height}"
-        )
+        st.caption(f"Image dimensions: {image.width} × {image.height}")
 
     with right:
         st.markdown("#### Analysis")
-        st.write(
-            "Click the button below to assess image quality "
-            "and run the trained model."
-        )
+        st.write("Click the button below to assess image quality and run the trained model.")
 
         analyze = st.button(
             "Analyze Retinal Image",
@@ -138,17 +131,12 @@ if uploaded_file is not None:
     # --------------------------------------------------
 
     if analyze:
-
         if not CHECKPOINT_PATH.is_file():
-            st.error(
-                f"Model checkpoint not found: {CHECKPOINT_PATH}"
-            )
+            st.error(f"Model checkpoint not found: {CHECKPOINT_PATH}")
             st.stop()
 
         try:
-            with st.spinner(
-                "Loading model and analyzing retinal image..."
-            ):
+            with st.spinner("Loading model and analyzing retinal image..."):
                 model = get_model()
 
                 result = run_pipeline(
@@ -267,8 +255,7 @@ if uploaded_file is not None:
                         )
                     else:
                         st.caption(
-                            "Uncalibrated softmax output; "
-                            "not a validated clinical probability."
+                            "Uncalibrated softmax output; not a validated clinical probability."
                         )
 
                 if result.class_probs is not None:
@@ -276,9 +263,7 @@ if uploaded_file is not None:
 
                     probability_data = {
                         CLASS_NAMES[i]: float(probability)
-                        for i, probability in enumerate(
-                            result.class_probs
-                        )
+                        for i, probability in enumerate(result.class_probs)
                     }
 
                     st.bar_chart(probability_data)
@@ -323,9 +308,7 @@ if uploaded_file is not None:
             st.exception(error)
 
 else:
-    st.info(
-        "Upload a JPG, JPEG, or PNG retinal image to get started."
-    )
+    st.info("Upload a JPG, JPEG, or PNG retinal image to get started.")
 
     st.markdown(
         """
@@ -347,7 +330,6 @@ saved_result = st.session_state.get("prediction_result")
 saved_image_name = st.session_state.get("prediction_image_name")
 
 if saved_result is not None and saved_result.grade is not None:
-
     st.divider()
     st.header("4. Download Screening Report")
 
@@ -357,10 +339,8 @@ if saved_result is not None and saved_result.grade is not None:
     )
 
     if st.button("Generate PDF Report", type="primary"):
-
         try:
             with tempfile.TemporaryDirectory() as temp_dir:
-
                 report_path = Path(temp_dir) / "RetinaAI_Screening_Report.pdf"
 
                 build_report_pdf(

@@ -154,17 +154,6 @@ def test_grade_rejects_unusable_image_without_fabricating_prediction(
     )
     assert resp.status_code == 200
     body = resp.json()
-    assert body["usable"] is True
-    assert body["grade"] in {0, 1, 2, 3, 4}
-
-
-def test_grade_rejects_unusable_image_without_fabricating_prediction(client, black_png_bytes: bytes):
-    resp = client.post(
-        "/grade",
-        files={"image": ("black.png", io.BytesIO(black_png_bytes), "image/png")},
-    )
-    assert resp.status_code == 200
-    body = resp.json()
     assert body["usable"] is False
     assert len(body["quality_reasons"]) > 0
     assert body["quality_metrics"]["fov_fraction"] == 0.0
